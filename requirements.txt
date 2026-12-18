@@ -1,0 +1,15 @@
+streamlit
+docling[easyocr]
+opencv-python-headless
+langchain
+langchain-core
+langchain-docling
+langchain-text-splitters
+langchain-huggingface
+langchain-qdrant
+qdrant-client
+fastembed
+sentence-transformers
+transformers
+langchain-google-genai
+python-dotenv
