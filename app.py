@@ -32,114 +32,131 @@ load_dotenv(BASE_DIR / ".env")
 QDRANT_PATH = BASE_DIR / "tenancy_qdrant"
 COLLECTION_NAME = "tenancy_act_hybrid"
 
+
 st.markdown(
     """
     <style>
-    /* Overall page */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
     .stApp {
-        background: linear-gradient(135deg, #f7fafc 0%, #eef6f5 55%, #f5f7fb 100%);
-        color: #1e293b;
+        background: #F6F4EE;
+        color: #19324B;
+        font-family: 'DM Sans', sans-serif;
     }
     [data-testid="stHeader"] { background: transparent; }
     [data-testid="stMainBlockContainer"] {
-        max-width: 1180px;
-        padding-top: 1.8rem;
-        padding-bottom: 5rem;
+        max-width: 1320px;
+        padding-top: 1.25rem;
+        padding-bottom: 4rem;
     }
-    /* Hero */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #102A43 0%, #173D55 100%);
+    }
+    [data-testid="stSidebar"] * { color: #F7F4EA; }
+    [data-testid="stSidebar"] hr { border-color: #35556C; }
+
+    .brand-mark {
+        width: 48px; height: 48px; display:flex; align-items:center;
+        justify-content:center; border-radius:15px;
+        background:linear-gradient(135deg,#D8B36A,#F0D9A3);
+        color:#102A43; font-size:25px; margin-bottom:12px;
+    }
+    .brand-title {
+        font-family:'Playfair Display',serif; font-size:25px;
+        font-weight:700; line-height:1.1; color:#F7F4EA;
+    }
+    .brand-sub { color:#B8CCD8 !important; font-size:12px; margin-top:8px; }
+
     .hero {
-        padding: 28px 30px 24px;
-        border-radius: 24px;
-        background: linear-gradient(120deg, #0f766e 0%, #155e75 52%, #243b70 100%);
-        color: white;
-        box-shadow: 0 12px 32px rgba(15, 70, 90, .14);
-        margin-bottom: 22px;
+        position:relative; overflow:hidden;
+        padding:36px 38px 30px; border-radius:25px;
+        background:linear-gradient(115deg,#102A43 0%,#174A5B 58%,#1B756D 100%);
+        color:#F7F4EA; margin-bottom:26px;
+        box-shadow:0 16px 38px rgba(16,42,67,.14);
+        border:1px solid rgba(255,255,255,.12);
+    }
+    .hero:after {
+        content:""; position:absolute; width:270px;height:270px;
+        border:1px solid rgba(236,220,174,.25);border-radius:50%;
+        right:-70px;top:-100px;
+        box-shadow:0 0 0 30px rgba(236,220,174,.04),0 0 0 65px rgba(236,220,174,.035);
     }
     .hero-kicker {
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-size: 12px;
-        font-weight: 750;
-        color: #b9eee5;
-        margin-bottom: 8px;
+        color:#D9C18B; font-size:11px; font-weight:700;
+        text-transform:uppercase; letter-spacing:2px; margin-bottom:12px;
     }
-    .hero-title { font-size: 32px; font-weight: 850; line-height: 1.2; margin: 0; }
-    .hero-subtitle { font-size: 15px; color: #e1f4f4; margin-top: 10px; max-width: 760px; }
-    .hero-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    .hero-title {
+        font-family:'Playfair Display',serif; font-size:clamp(30px,4vw,43px);
+        font-weight:700; line-height:1.15; max-width:720px;
+    }
+    .hero-subtitle { color:#DCE8E8; font-size:15px; line-height:1.7; margin-top:13px; max-width:700px; }
+    .hero-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
     .hero-pill {
-        border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12);
-        padding:6px 11px; border-radius:999px; font-size:12px; color:#f2ffff;
+        border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08);
+        padding:7px 12px; border-radius:999px; font-size:11px; color:#F1F5F1;
     }
-    .section-heading { font-size:21px; font-weight:800; color:#183b4b; margin: 8px 0 4px; }
-    .section-subheading { color:#64748b; font-size:14px; margin-bottom:15px; }
-    /* Suggested prompt buttons */
+
+    .eyebrow { color:#8B9AA7; text-transform:uppercase; letter-spacing:1.5px; font-size:10px; font-weight:700; }
+    .section-heading { font-family:'Playfair Display',serif; font-size:23px; font-weight:700; color:#19324B; margin:7px 0; }
+    .section-subheading { color:#728194; font-size:13px; margin-bottom:17px; }
+    .trust-note {
+        background:#E8F1EC; border:1px solid #D1E2D8; color:#35695A;
+        border-radius:12px; padding:12px 15px; font-size:12px; margin:12px 0 20px;
+    }
+    .topic-card {
+        background:#FFFFFF; border:1px solid #E5E5DE; border-radius:16px;
+        padding:17px; min-height:112px; box-shadow:0 5px 16px rgba(25,50,75,.035);
+    }
+    .topic-title { color:#19324B; font-weight:700; font-size:14px; }
+    .topic-desc { color:#7C8996; font-size:12px; line-height:1.5; margin-top:7px; }
+
     .stButton > button {
-        border: 1px solid #d5e7e5;
-        border-radius: 15px;
-        background: rgba(255,255,255,.92);
-        color: #254957;
-        min-height: 68px;
-        text-align: left;
-        padding: 12px 16px;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(31, 70, 80, .04);
-        transition: all .18s ease;
+        border:1px solid #E0E5E1; border-radius:14px;
+        background:#FFFFFF; color:#26465A; min-height:56px;
+        text-align:left; padding:11px 15px; font-weight:600;
+        box-shadow:0 4px 12px rgba(25,50,75,.035); transition:all .18s ease;
     }
     .stButton > button:hover {
-        border-color: #29988d;
-        background: #f0fbf9;
-        color: #0f766e;
-        transform: translateY(-2px);
+        border-color:#2A897D; background:#EFF7F3; color:#1B7168;
+        transform:translateY(-1px);
     }
-    /* Chat bubbles */
     [data-testid="stChatMessage"] {
-        border-radius: 18px;
-        padding: 16px 19px;
-        margin: 12px 0;
-        border: 1px solid #e0e9ed;
-        box-shadow: 0 5px 18px rgba(31, 70, 80, .045);
-        background: rgba(255,255,255,.94);
+        border-radius:18px; padding:15px 18px; margin:12px 0;
+        border:1px solid #E3E8E4; box-shadow:0 5px 17px rgba(25,50,75,.035);
+        background:#FFFFFF;
     }
     [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
-        background: #fff9ed;
-        border-left: 5px solid #e8a22a;
+        background:#FFF9EE; border-left:4px solid #D7A85F;
     }
     [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
-        background: #effaf8;
-        border-left: 5px solid #16877c;
+        background:#F0F7F3; border-left:4px solid #258578;
     }
     [data-testid="stChatInput"] {
-        border: 1px solid #b7d8d4;
-        border-radius: 18px;
-        box-shadow: 0 7px 24px rgba(20, 95, 95, .10);
+        border:1px solid #BFD4CB; border-radius:18px;
+        box-shadow:0 7px 22px rgba(25,80,70,.08); background:#FFFFFF;
     }
-    [data-testid="stChatInput"] textarea { padding: 14px; }
-    [data-testid="stExpander"] {
-        border: 1px solid #d9e8e6;
-        border-radius: 14px;
-        background: rgba(255,255,255,.8);
-    }
-    div[data-testid="stAlert"] { border-radius: 14px; }
-    footer { visibility: hidden; }
+    [data-testid="stExpander"] { border:1px solid #DCE5DF; border-radius:14px; background:#FFFFFF; }
+    div[data-testid="stAlert"] { border-radius:13px; }
+    footer { visibility:hidden; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
+
 st.markdown(
     """
     <div class="hero">
-      <div class="hero-kicker">Your rental rights, explained simply</div>
-      <div class="hero-title">🏠 Housing & Rental Rights Advisor</div>
+      <div class="hero-kicker">Housing & Rental Rights • AI Assistant</div>
+      <div class="hero-title">Understand your rental rights.<br>One question at a time.</div>
       <div class="hero-subtitle">
-        Ask questions about the Model Tenancy Act, 2021. Get clear, grounded answers
-        supported by relevant passages from the Act.
+        Explore the Model Tenancy Act, 2021 with clear, document-based answers.
+        Ask a question, read the explanation, and open the source passages to verify it.
       </div>
       <div class="hero-pills">
-        <span class="hero-pill">📘 Model Tenancy Act, 2021</span>
-        <span class="hero-pill">🔎 Hybrid document search</span>
-        <span class="hero-pill">🤖 AI-powered legal information</span>
-        <span class="hero-pill">📄 Source passages included</span>
+        <span class="hero-pill">📘 Official Act as knowledge source</span>
+        <span class="hero-pill">🔎 Hybrid document retrieval</span>
+        <span class="hero-pill">📄 Section-aware source passages</span>
       </div>
     </div>
     """,
@@ -156,6 +173,14 @@ st.markdown(
 # 2. SIDEBAR OPTIONS
 # --------------------------------------------------
 with st.sidebar:
+    st.markdown("""
+    <div style="padding:18px 4px 22px;">
+      <div class="brand-mark">⌂</div>
+      <div class="brand-title">Rental Rights<br>Advisor</div>
+      <div class="brand-sub">Ask · Understand · Verify</div>
+    </div>
+    """, unsafe_allow_html=True)
+    st.divider()
     st.header("⚙️ Assistant Settings")
     try:
         gemini_key = st.secrets["GEMINI_API_KEY"]
@@ -407,10 +432,17 @@ Prepare the answer using the required response format.
 
 answer_chain = answer_prompt | llm | StrOutputParser()
 
+
 # --------------------------------------------------
 # 6. CHAT UI
 # --------------------------------------------------
-st.markdown("### 💬 Explore rental rights")
+st.markdown(
+    '<div class="eyebrow">Start here</div>'
+    '<div class="section-heading">What would you like to understand?</div>'
+    '<div class="section-subheading">Choose a topic below or ask in your own words.</div>',
+    unsafe_allow_html=True,
+)
+
 examples = [
     "What is the maximum security deposit for a residential tenancy?",
     "Who is responsible for repairs in a rented property?",
@@ -423,25 +455,92 @@ for i, sample in enumerate(examples):
         if st.button(sample, key=f"example_{i}", use_container_width=True):
             st.session_state["selected_question"] = sample
 
+st.markdown("""
+<div class="trust-note">
+  <b>Source-first answers</b> &nbsp; Your response is generated from retrieved
+  passages in the Model Tenancy Act. Open the source panels below the answer
+  to check the supporting text.
+</div>
+""", unsafe_allow_html=True)
+
+# Simple topic navigation
+with st.expander("Explore common rental topics", expanded=False):
+    topic_cols = st.columns(3)
+    topic_prompts = [
+        ("📝 Agreement", "What does the Act say about written tenancy agreements?"),
+        ("💰 Rent & Deposit", "Explain rent and security deposit provisions in the Act."),
+        ("🛠️ Repairs", "Who is responsible for repairs under the Act?"),
+        ("📣 Termination", "Explain tenancy termination provisions in the Act."),
+        ("🏛️ Rent Authority", "What is the role of the Rent Authority under the Act?"),
+        ("⚖️ Disputes", "How are tenancy disputes addressed in the Act?"),
+    ]
+    for i, (label, prompt) in enumerate(topic_prompts):
+        with topic_cols[i % 3]:
+            if st.button(label, key=f"topic_prompt_{i}", use_container_width=True):
+                st.session_state["selected_question"] = prompt
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+# Display saved conversation
 for message in st.session_state.messages:
-    with st.chat_message(message["role"], avatar="🧑‍💼" if message["role"] == "user" else "🏠"):
+    with st.chat_message(
+        message["role"],
+        avatar="👤" if message["role"] == "user" else "⚖️"
+    ):
         st.markdown(message["content"])
+        if message["role"] == "assistant" and message.get("documents"):
+            docs = message["documents"]
+            if show_sources:
+                source_items = []
+                for doc in docs:
+                    metadata = doc.get("metadata", {})
+                    source = (
+                        metadata.get("source_file")
+                        or metadata.get("source")
+                        or metadata.get("file_name")
+                        or "Model Tenancy Act, 2021"
+                    )
+                    page = metadata.get("page") or metadata.get("page_number")
+                    label = source + (f" · Page {page}" if page else "")
+                    if label not in source_items:
+                        source_items.append(label)
+                with st.expander("📚 Sources & passages used"):
+                    st.markdown("**Source references**")
+                    for item in source_items:
+                        st.markdown(f"- {item}")
+                    st.markdown("---")
+                    for idx, doc in enumerate(docs, start=1):
+                        metadata = doc.get("metadata", {})
+                        source = metadata.get("source_file") or metadata.get("source") or "Model Tenancy Act, 2021"
+                        page = metadata.get("page") or metadata.get("page_number")
+                        st.markdown(f"**Passage {idx} · {source}" + (f" · Page {page}" if page else "") + "**")
+                        st.write(doc.get("page_content", ""))
+                        st.divider()
+            if message.get("trace"):
+                with st.expander("⚙️ Retrieval details"):
+                    trace = message["trace"]
+                    st.caption(f"Query rewrite: {trace.get('rewritten_query', '')}")
+                    st.caption(
+                        f"Hybrid retrieval: {trace.get('retrieved', 0)} candidates → "
+                        f"reranker: {trace.get('reranked', 0)} → "
+                        f"MMR: {trace.get('final_chunks', 0)} passages"
+                    )
 
-question = st.chat_input("Ask a question about tenancy or rental rights...")
+question = st.chat_input(
+    "Ask about agreements, rent, deposits, repairs, or a section of the Act..."
+)
 if st.session_state.get("selected_question"):
     question = st.session_state.pop("selected_question")
 
 if question:
     st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user", avatar="🧑‍💼"):
+    with st.chat_message("user", avatar="👤"):
         st.markdown(question)
 
-    with st.chat_message("assistant", avatar="🏠"):
+    with st.chat_message("assistant", avatar="⚖️"):
         try:
-            with st.spinner("Searching the Act, reranking passages and preparing an answer..."):
+            with st.spinner("Searching the Act and preparing a source-grounded answer..."):
                 documents, trace = retrieve(question)
                 if not documents:
                     answer = "I couldn't find relevant information in the indexed Model Tenancy Act material."
@@ -453,8 +552,6 @@ if question:
             st.markdown(answer)
 
             if show_sources and documents:
-                st.markdown("### Sources Cited")
-
                 sources = []
                 for doc in documents:
                     metadata = doc.metadata or {}
@@ -462,58 +559,68 @@ if question:
                         metadata.get("source_file")
                         or metadata.get("source")
                         or metadata.get("file_name")
-                        or "Tenancy.pdf"
+                        or "Model Tenancy Act, 2021"
                     )
-                    if source not in sources:
-                        sources.append(source)
+                    page = metadata.get("page") or metadata.get("page_number")
+                    label = source + (f" · Page {page}" if page else "")
+                    if label not in sources:
+                        sources.append(label)
 
-                for source in sources:
-                    st.markdown(f"- {source}")
-
-                with st.expander("🛠️ Advanced RAG Pipeline Trace"):
-                    st.markdown(
-                        f"**Rewritten Query:** {trace['rewritten_query']}"
-                    )
-                    st.markdown(
-                        "**Metadata Filter:** None (All Documents)"
-                    )
-                    st.markdown(
-                        f"**Stage Flow:** Hybrid {trace['retrieved']} "
-                        f"→ Reranker {trace['reranked']} "
-                        f"→ MMR {trace['final_chunks']} final chunks"
-                    )
-
-                with st.expander(
-                    f"🔍 View Final Tenancy Chunks ({len(documents)} passages)"
-                ):
+                with st.expander("📚 Sources & passages used"):
+                    st.markdown("**Source references**")
+                    for source in sources:
+                        st.markdown(f"- {source}")
+                    st.markdown("---")
                     for idx, doc in enumerate(documents, start=1):
                         metadata = doc.metadata or {}
-                        source = (
-                            metadata.get("source_file")
-                            or metadata.get("source")
-                            or metadata.get("file_name")
-                            or "Tenancy.pdf"
-                        )
+                        source = metadata.get("source_file") or metadata.get("source") or "Model Tenancy Act, 2021"
                         page = metadata.get("page") or metadata.get("page_number")
-
                         st.markdown(
-                            f"**[{idx}] Model Tenancy Act, 2021**"
-                        )
-                        st.caption(
-                            f"Source File: {source}"
-                            + (f" | Page: {page}" if page else "")
+                            f"**Passage {idx} · {source}"
+                            + (f" · Page {page}" if page else "")
+                            + "**"
                         )
                         st.write(doc.page_content)
                         st.divider()
+
+            with st.expander("⚙️ Retrieval details"):
+                st.caption(f"Query rewrite: {trace['rewritten_query']}")
+                st.caption(
+                    f"Hybrid retrieval: {trace['retrieved']} candidates → "
+                    f"reranker: {trace['reranked']} → "
+                    f"MMR: {trace['final_chunks']} final passages"
+                )
 
         except Exception as exc:
             answer = "An error occurred while answering your question."
             st.error(f"Details: {exc}")
 
-    st.session_state.messages.append({"role": "assistant", "content": answer})
+    # Store the answer together with retrieved docs and trace so source panels
+    # remain available when Streamlit reruns to display later messages.
+    stored_docs = []
+    if "documents" in locals():
+        for doc in documents:
+            stored_docs.append({
+                "page_content": doc.page_content,
+                "metadata": dict(doc.metadata or {})
+            })
+    st.session_state.messages.append({
+        "role": "assistant",
+        "content": answer,
+        "documents": stored_docs,
+        "trace": trace if "trace" in locals() else {}
+    })
+
+st.markdown("""
+<div style="text-align:center;color:#83919D;font-size:11px;padding:25px 10px 5px;">
+  Rental Rights Advisor · RAG + Generative AI<br>
+  Model Tenancy Act, 2021 · General document-based information, not legal advice
+</div>
+""", unsafe_allow_html=True)
 
 st.divider()
 st.caption(
     "Model Tenancy Act, 2021 | Hybrid RAG with Qdrant, MiniLM embeddings, "
     "BM25 sparse retrieval, Cross-Encoder reranking, MMR and Gemini"
 )
+
