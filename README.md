@@ -9,7 +9,7 @@ Legal documents can be lengthy and difficult to understand, especially for peopl
 
 This project addresses that challenge by allowing users to ask rental-related questions in simple, everyday language and receive easy-to-understand answers based on the Act, along with relevant source passages for reference.
 
-The project was developed as part of a **10-day Generative AI training program by Innomatics Research Labs**, in collaboration with my teammates.
+The project was developed as part of a **10-day Generative AI training program conducted by Innomatics Research Labs at Malla Reddy University**, in collaboration with my teammates.
 
 ## 🎯 Objectives
 
