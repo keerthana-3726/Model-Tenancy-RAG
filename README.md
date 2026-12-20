@@ -172,4 +172,3 @@ Developed as a team project during the 10-day Generative AI training program by 
 This project provided practical learning in document processing, Retrieval-Augmented Generation (RAG), hybrid information retrieval, prompt engineering, and deploying AI applications.
 
 
-
